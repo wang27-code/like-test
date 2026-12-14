@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>他到底喜不喜欢你？12个细节测出来</title>
+<style>
+  :root{
+    --bg:#FAF9F6;
+    --card:#FFFFFF;
+    --ink:#2B2320;
+    --muted:#7A6E67;
+    --faint:#A79A92;
+    --wine:#7A1F2B;
+    --wine-deep:#5E1621;
+    --wine-soft:#F7E9EA;
+    --line:#EAE0D8;
+    --line-soft:#F0E7DF;
+    --gold:#B98A4A;
+    --ok:#2F7D5B;
+    --radius:20px;
+    --shadow:0 10px 30px rgba(94,22,33,.07), 0 2px 8px rgba(43,35,32,.04);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .serif{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif}
+  .wrap{max-width:560px;margin:0 auto;padding:28px 18px 56px}
+  @media(min-width:720px){.wrap{padding-top:48px}}
+
+  /* ---------- shared ---------- */
+  .view{display:none}
+  .view.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.view.active{animation:none}html{scroll-behavior:auto}}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    min-height:54px;padding:14px 20px;border:none;border-radius:16px;cursor:pointer;
+    background:var(--wine);color:#fff;font-size:17px;font-weight:600;letter-spacing:.02em;
+    font-family:inherit;transition:background .15s ease,transform .1s ease;
+  }
+  .btn:hover{background:var(--wine-deep)}
+  .btn:active{transform:scale(.985)}
+  .btn.ghost{background:transparent;color:var(--wine);border:1.5px solid #D9B7BC}
+  .btn.ghost:hover{background:var(--wine-soft)}
+  .btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .disclaimer{font-size:13px;color:var(--muted);line-height:1.7}
+
+  /* ---------- cover ---------- */
+  .cover-head{text-align:center;padding:14px 4px 4px}
+  .heart-ring{
+    width:72px;height:72px;margin:0 auto 18px;border-radius:50%;
+    background:var(--wine-soft);border:1px solid #EFD3D6;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .kicker{font-size:13px;letter-spacing:.35em;color:var(--gold);font-weight:600;margin:0 0 12px;text-indent:.35em}
+  h1{font-size:clamp(30px,8.4vw,40px);line-height:1.3;margin:0;font-weight:700}
+  h1 .accent{color:var(--wine)}
+  .subtitle{margin:14px auto 0;max-width:400px;color:var(--muted);font-size:15.5px}
+  .rule{width:44px;height:2px;background:var(--gold);border-radius:2px;margin:22px auto 0}
+  .unlocked-badge{
+    display:none;margin:18px auto 0;width:fit-content;padding:6px 14px;border-radius:999px;
+    background:#EAF4EE;color:var(--ok);font-size:13.5px;font-weight:600;border:1px solid #CBE5D6;
+  }
+  .unlocked-badge.show{display:block}
+  .steps{margin-top:26px;padding:8px 22px}
+  .step{display:flex;gap:14px;padding:16px 0;align-items:flex-start}
+  .step + .step{border-top:1px solid var(--line-soft)}
+  .step-num{
+    flex:none;width:28px;height:28px;border-radius:50%;margin-top:1px;
+    border:1.5px solid var(--wine);color:var(--wine);
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;
+    font-family:"Songti SC","STSong",serif;
+  }
+  .step h3{margin:0 0 2px;font-size:16px;font-weight:600}
+  .step p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+  .cover-cta{margin-top:22px}
+  .cover-note{text-align:center;margin-top:14px}
+
+  /* ---------- purchase notes ---------- */
+  .notes{margin-top:34px}
+  .notes h2{font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+  .notes h2::before,.notes h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .note{display:flex;gap:12px;padding:13px 2px;align-items:flex-start}
+  .note + .note{border-top:1px solid var(--line-soft)}
+  .note-num{flex:none;color:var(--wine);font-weight:700;font-family:"Songti SC","STSong",serif;font-size:16px;line-height:1.5}
+  .note h3{margin:0;font-size:15px;font-weight:600;display:inline}
+  .note p{margin:1px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
+  .notes .disclaimer{text-align:center;margin-top:16px;padding:0 8px}
+
+  /* ---------- redeem ---------- */
+  .panel{margin-top:8px;padding:30px 24px 26px}
+  .panel h2{margin:0 0 8px;font-size:24px;line-height:1.4}
+  .panel .lead{margin:0 0 22px;color:var(--muted);font-size:15px}
+  label.field-label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+  .code-input{
+    width:100%;min-height:56px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;
+    font-size:19px;letter-spacing:.18em;text-transform:uppercase;text-align:center;
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--ink);background:#FDFCFA;
+  }
+  .code-input::placeholder{color:var(--faint);letter-spacing:.12em;font-size:16px}
+  .code-input.error{border-color:#C0453E;animation:shake .3s ease}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  @media(prefers-reduced-motion:reduce){.code-input.error{animation:none}}
+  .form-error{display:none;margin:10px 0 0;color:#B23A34;font-size:14px;text-align:center}
+  .form-error.show{display:block}
+  .panel .btn{margin-top:18px}
+  .back-link{
+    display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:8px 4px;
+    background:none;border:none;cursor:pointer;color:var(--muted);font-size:15px;font-family:inherit;
+  }
+  .back-link:hover{color:var(--wine)}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .progress-text{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .progress-text b{color:var(--wine);font-size:17px}
+  .progress-track{height:6px;border-radius:6px;background:#EFE6DE;overflow:hidden;margin-bottom:26px}
+  .progress-fill{height:100%;width:0;background:var(--wine);border-radius:6px;transition:width .35s ease}
+  @media(prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+  .q-topic{font-size:13px;letter-spacing:.22em;color:var(--gold);font-weight:600;margin:0 0 10px}
+  .q-title{font-size:clamp(21px,5.8vw,25px);line-height:1.5;margin:0 0 24px;font-weight:700}
+  .opts{display:grid;gap:12px}
+  .opt{
+    display:flex;gap:13px;align-items:flex-start;text-align:left;width:100%;
+    padding:16px 16px;min-height:60px;border:1.5px solid var(--line);border-radius:16px;
+    background:var(--card);cursor:pointer;font-family:inherit;font-size:16px;line-height:1.55;color:var(--ink);
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .opt:hover{border-color:#D9B7BC}
+  .opt .letter{
+    flex:none;width:28px;height:28px;border-radius:50%;margin-top:1px;
+    background:var(--bg);border:1px solid var(--line);color:var(--muted);
+    display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700;
+  }
+  .opt.selected{border-color:var(--wine);background:var(--wine-soft)}
+  .opt.selected .letter{background:var(--wine);border-color:var(--wine);color:#fff}
+  .quiz-hint{margin-top:20px;text-align:center;font-size:13.5px;color:var(--faint)}
+
+  /* ---------- result ---------- */
+  .result-head{text-align:center;padding:10px 4px 0}
+  .result-kicker{font-size:13px;letter-spacing:.35em;color:var(--gold);font-weight:600;margin:0 0 10px;text-indent:.35em}
+  .score-line{display:flex;align-items:baseline;justify-content:center;gap:4px}
+  .score-num{font-size:64px;line-height:1;font-weight:700;color:var(--wine);font-variant-numeric:tabular-nums}
+  .score-total{font-size:18px;color:var(--faint)}
+  .result-type{font-size:clamp(27px,7.6vw,34px);margin:12px 0 6px;font-weight:700}
+  .result-tagline{margin:0;color:var(--muted);font-size:16.5px}
+  .scale{margin-top:26px;padding:20px 22px 14px}
+  .scale h3{margin:0 0 14px;font-size:15px;font-weight:600}
+  .scale-row{
+    display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;
+    font-size:15px;color:var(--muted);
+  }
+  .scale-row .range{flex:none;width:64px;font-variant-numeric:tabular-nums;font-weight:600;color:var(--faint)}
+  .scale-row .bar{flex:1;height:7px;border-radius:7px;background:#EFE6DE;overflow:hidden}
+  .scale-row .bar i{display:block;height:100%;background:#DCC9BC;border-radius:7px}
+  .scale-row.current{background:var(--wine-soft);color:var(--ink);font-weight:600}
+  .scale-row.current .range{color:var(--wine)}
+  .scale-row.current .bar i{background:var(--wine)}
+  .scale-row .you{flex:none;font-size:12.5px;color:#fff;background:var(--wine);border-radius:999px;padding:2px 10px;font-weight:600}
+  .reading{margin-top:18px;padding:24px 24px 8px}
+  .reading h3{margin:0 0 10px;font-size:17px}
+  .reading p{margin:0 0 16px;font-size:15.5px;line-height:1.85;color:#443A35}
+  .advice{display:grid;gap:14px;margin-top:18px}
+  @media(min-width:560px){.advice{grid-template-columns:1fr 1fr}}
+  .advice-card{padding:20px 22px}
+  .advice-card .tag{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;
+    padding:3px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .advice-card.do .tag{background:#EAF4EE;color:var(--ok)}
+  .advice-card.dont .tag{background:var(--wine-soft);color:var(--wine)}
+  .advice-card p{margin:0;font-size:15.5px;line-height:1.8;color:#443A35}
+  .share{margin-top:18px;padding:22px 24px}
+  .share h3{margin:0 0 10px;font-size:16px}
+  .share-text{
+    margin:0;padding:16px;border:1px dashed #D9C6B8;border-radius:14px;background:#FDFBF8;
+    font-size:15px;line-height:1.8;color:#443A35;white-space:pre-wrap;word-break:break-word;
+  }
+  .share .btn{margin-top:14px}
+  .result-actions{display:grid;gap:12px;margin-top:22px}
+  .result .disclaimer{text-align:center;margin-top:20px;padding:0 6px}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:20;
+    background:#2B2320;color:#fff;font-size:14.5px;padding:11px 22px;border-radius:999px;
+    transition:opacity .25s ease,transform .25s ease;box-shadow:0 8px 24px rgba(0,0,0,.18);
+    max-width:calc(100vw - 40px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ============ 封面 ============ -->
+  <section class="view active" id="view-cover" aria-label="测试封面">
+    <div class="cover-head">
+      <div class="heart-ring" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7A1F2B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20.5C7 16.8 3.6 13.4 3.6 9.6 3.6 6.9 5.6 5 8 5c1.6 0 3.1.9 4 2.2C12.9 5.9 14.4 5 16 5c2.4 0 4.4 1.9 4.4 4.6 0 3.8-3.4 7.2-8.4 10.9Z"/>
+        </svg>
+      </div>
+      <p class="kicker">行为信号测试</p>
+      <h1 class="serif">他到底<span class="accent">喜不喜欢你</span>？<br>12个细节测出来</h1>
+      <p class="subtitle">不问他嘴上怎么说，只看他实际怎么做。按他最近的真实表现选，测完看看信号到底有多强。</p>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="unlocked-badge" id="unlocked-badge">已解锁 · 可不限次数重测</p>
+    </div>
+
+    <div class="card steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <div>
+          <h3>付款后输入兑换码</h3>
+          <p>兑换码在付款后的自动发货消息里，输入即可解锁本测试。</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <div>
+          <h3>12道题，约2分钟</h3>
+          <p>谁主动、记不记得你的小事、你难过时他在不在……全是看得见的细节。</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <div>
+          <h3>生成你的信号报告</h3>
+          <p>总分36分，四档结果，附现在最该做和最不该做的一件事。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-cta">
+      <button class="btn" id="btn-cover-start" type="button">输入兑换码开始测试</button>
+      <p class="disclaimer cover-note">结果基于你观察到的行为信号，仅供娱乐和自我参考，不能代替对方的真实想法。</p>
+    </div>
+
+    <div class="notes">
+      <h2 class="serif">购买须知</h2>
+      <div class="note">
+        <span class="note-num">一</span>
+        <div>
+          <h3>使用范围</h3>
+          <p>购买后可不限次数、不限时间重测本测试。</p>
+        </div>
+      </div>
+      <div class="note">
+        <span class="note-num">二</span>
+        <div>
+          <h3>兑换与使用</h3>
+          <p>输入兑换码解锁，请勿外传。请从同一入口打开，勿用无痕模式；更换浏览器或清除网站数据后，可能需要重新输入兑换码。</p>
+        </div>
+      </div>
+      <div class="note">
+        <span class="note-num">三</span>
+        <div>
+          <h3>售后联系</h3>
+          <p>链接打不开或兑换异常，请通过小红书订单联系客服。</p>
+        </div>
+      </div>
+      <div class="note">
+        <span class="note-num">四</span>
+        <div>
+          <h3>原创保护</h3>
+          <p>欢迎分享你的测试结果；未经授权，请勿搬运或转售题目与报告内容。</p>
+        </div>
+      </div>
+      <p class="disclaimer">本测试仅供娱乐和自我参考，不构成心理咨询或情感建议。</p>
+    </div>
+  </section>
+
+  <!-- ============ 兑换码 ============ -->
+  <section class="view" id="view-redeem" aria-label="输入兑换码">
+    <button class="back-link" id="btn-redeem-back" type="button">‹ 返回</button>
+    <div class="card panel">
+      <h2 class="serif">输入兑换码</h2>
+      <p class="lead">兑换码在付款后的自动发货消息里。解锁后，本设备可不限次数重测。</p>
+      <form id="redeem-form" novalidate>
+        <label class="field-label" for="code-input">兑换码</label>
+        <input class="code-input" id="code-input" type="text" placeholder="请输入兑换码"
+               autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"
+               maxlength="24" enterkeyhint="go" />
+        <p class="form-error" id="code-error" role="alert">兑换码不正确，请核对自动发货消息后再试。</p>
+        <button class="btn" type="submit">解锁并开始测试</button>
+      </form>
+    </div>
+    <p class="disclaimer" style="text-align:center;margin-top:18px">还没购买？请先在小红书下单，付款后系统会自动发送兑换码。</p>
+  </section>
+
+  <!-- ============ 答题 ============ -->
+  <section class="view" id="view-quiz" aria-label="答题">
+    <div class="quiz-top">
+      <button class="back-link" id="btn-quiz-back" type="button" style="min-height:44px">‹ 上一题</button>
+      <span class="progress-text"><b id="q-current">1</b> / 12</span>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+    <p class="q-topic" id="q-topic"></p>
+    <h2 class="q-title serif" id="q-title" tabindex="-1"></h2>
+    <div class="opts" id="q-opts" role="group" aria-label="选项"></div>
+    <p class="quiz-hint">按他最近的真实表现选，不要按你希望的样子选。</p>
+  </section>
+
+  <!-- ============ 结果 ============ -->
+  <section class="view result" id="view-result" aria-label="测试结果">
+    <div class="result-head">
+      <p class="result-kicker">你的信号报告</p>
+      <div class="score-line">
+        <span class="score-num serif" id="r-score">0</span>
+        <span class="score-total">/ 36 分</span>
+      </div>
+      <h2 class="result-type serif" id="r-type" tabindex="-1"></h2>
+      <p class="result-tagline" id="r-tagline"></p>
+    </div>
+
+    <div class="card scale">
+      <h3>四档信号区间</h3>
+      <div id="scale-rows"></div>
+    </div>
+
+    <div class="card reading">
+      <h3 class="serif">信号解读</h3>
+      <p id="r-reading"></p>
+    </div>
+
+    <div class="advice">
+      <div class="card advice-card do">
+        <span class="tag">最该做的一件事</span>
+        <p id="r-do"></p>
+      </div>
+      <div class="card advice-card dont">
+        <span class="tag">最不该做的一件事</span>
+        <p id="r-dont"></p>
+      </div>
+    </div>
+
+    <div class="card share">
+      <h3>分享文案</h3>
+      <p class="share-text" id="r-share"></p>
+      <button class="btn ghost" id="btn-copy" type="button">复制分享文案</button>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn" id="btn-retest" type="button">再测一次</button>
+    </div>
+    <p class="disclaimer">结果基于你观察到的行为信号，仅供娱乐和自我参考，不能代替对方的真实想法，也不构成心理咨询或情感建议。真正的心意，最终要靠相处和沟通确认。</p>
+  </section>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 兑换码只存哈希校验值，明文不出现在页面里 */
+  var CODE_HASH = 2433171197;
+  function codeMatches(val){
+    var s = "like-test::" + val + "::v1";
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++){
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h === CODE_HASH;
+  }
+  var STORE_KEY = "like-test-unlocked-v1";
+
+  /* 12道行为信号题：options 为 [文案, 分数]，顺序已打乱，分数 3/2/1/0 */
+  var QUESTIONS = [
+    { topic:"谁主动联系", title:"最近一个月，你们的聊天通常是谁先开始的？", options:[
+      ["我们差不多一半一半，他也会主动找我",2],
+      ["几乎都是我先找他，不找就没下文",0],
+      ["他经常主动找我，没事也会分享日常",3],
+      ["基本是我先开口，他会回，但很少主动",1]
+    ]},
+    { topic:"回复与延续话题", title:"你发消息过去之后，他通常怎么回？", options:[
+      ["回复很简短，聊几句就停了",1],
+      ["认真回应，还会追问、主动抛新话题",3],
+      ["经常隔很久才回“嗯”“哦”，有时干脆不回",0],
+      ["能接住话题，偶尔也会主动展开聊",2]
+    ]},
+    { topic:"记得你的小事", title:"你随口提过的小事——喜好、忌口、最近在忙什么，他记得吗？", options:[
+      ["提醒之后他才想得起来",1],
+      ["重要的事记得，小事偶尔会忘",2],
+      ["说过好几次，他还是不记得",0],
+      ["记得很清楚，还会主动提起或做到",3]
+    ]},
+    { topic:"见面意愿", title:"说到见面的时候，他是什么态度？", options:[
+      ["他会主动约我，定时间地点都很积极",3],
+      ["总说“再看”“最近忙”，不给确定时间",1],
+      ["我约他通常愿意，也会配合安排",2],
+      ["多次推脱，几乎约不出来",0]
+    ]},
+    { topic:"见面专注度", title:"见面在一起的时候，他的状态是？", options:[
+      ["经常刷手机，需要我一直找话题",1],
+      ["心不在焉，像完成任务，想早点走",0],
+      ["放下手机认真听，目光大多在我身上",3],
+      ["大多时候专注，偶尔看一下手机",2]
+    ]},
+    { topic:"是否带进生活圈", title:"他有没有让你走进他的生活？", options:[
+      ["提过他的朋友，偶尔分享自己的生活",2],
+      ["只聊我们两个人，几乎不提他的圈子",1],
+      ["介绍朋友或同事给我认识，行程也愿意分享",3],
+      ["刻意回避，不让我知道他的生活",0]
+    ]},
+    { topic:"难过生病时", title:"你难过或者生病的时候，他会怎么做？", options:[
+      ["说一句“多休息”就没下文了",1],
+      ["马上关心，想办法陪我、送药或解决问题",3],
+      ["会安慰和询问，之后也会跟进问好点没",2],
+      ["无动于衷，甚至觉得我麻烦",0]
+    ]},
+    { topic:"谁先修复关系", title:"冷场或者闹了不愉快之后，通常谁先破冰？", options:[
+      ["等我先低头，他才恢复正常",1],
+      ["冷处理很久，像什么都没发生，甚至消失",0],
+      ["他会缓和气氛，但不太谈问题本身",2],
+      ["他主动破冰，愿意沟通，也愿意调整",3]
+    ]},
+    { topic:"未来计划", title:"聊到以后的计划时，他会带上你吗？", options:[
+      ["愿意聊未来，但还没具体到我身上",2],
+      ["计划里自然有我，还会具体商量",3],
+      ["明确不考虑以后，或计划里完全没有我",0],
+      ["回避这个话题，只说走一步看一步",1]
+    ]},
+    { topic:"区别对待", title:"和对其他人相比，他对你有什么不同？", options:[
+      ["和对所有人都差不多，就是客气",1],
+      ["比对普通朋友明显亲近一些",2],
+      ["对别人更热情，对我反而冷淡",0],
+      ["明显更上心，时间和耐心都给我更多",3]
+    ]},
+    { topic:"身体距离", title:"相处时，你们之间的身体距离是？", options:[
+      ["保持礼貌距离，他很少主动靠近",1],
+      ["自然靠近，牵手、拥抱这类亲近他不抗拒，还会主动",3],
+      ["明显躲开，抗拒亲近",0],
+      ["比朋友近一些，偶尔有不经意的小触碰",2]
+    ]},
+    { topic:"你后退时他是否靠近", title:"当你稍微后退一点、忙自己的事时，他会？", options:[
+      ["没什么反应，等我回去找他",1],
+      ["会来问一句，但不算积极",2],
+      ["顺势消失，关系直接降温",0],
+      ["主动靠近，确认我的状态",3]
+    ]}
+  ];
+
+  var BANDS = [
+    { min:28, max:36, type:"明显心动型",
+      tagline:"他的喜欢，已经藏不住了。",
+      reading:"主动联系、记得你的小事、愿意花时间见面、你难过时他在场——这些信号不是靠嘴说出来的，是靠持续的行动堆出来的。能拿到这一档，说明他在用时间和注意力投票，而这两样恰恰是最难装的。现在缺的可能不是好感，而是一个把关系说清楚的时机。",
+      doText:"给明确的正反馈。告诉他你也享受和他相处，然后自然地把见面和相处再往前推一步，让他知道靠近你是有回应的。",
+      dontText:"不要用冷淡和试探去“考验”他。信号已经够明显了，反复推开只会把一个认真的人推走。",
+      share:"测了《他到底喜不喜欢你？12个细节测出来》，我得了{SCORE}分，是「明显心动型」。他的喜欢，行动比嘴巴诚实。" },
+    { min:19, max:27, type:"好感升温型",
+      tagline:"有好感，而且正在向你靠近。",
+      reading:"他对你有明显的好感，也在主动靠近，只是还没到“非你不可”的程度：可能还在观察，可能节奏比较慢，也可能你们相处的时间还不够。这一档的关键不是他喜不喜欢，而是这份好感能不能继续升温——升温靠的是相处的质量和频率，不是靠追问。",
+      doText:"创造更多高质量的见面机会。线下相处一次，胜过线上聊一百句；见面时也让他看到你真实、有趣的一面。",
+      dontText:"不要急着逼问“我们到底什么关系”。好感还在升温期，逼问容易把他吓退，先让相处把答案喂出来。",
+      share:"测了《他到底喜不喜欢你？12个细节测出来》，我得了{SCORE}分，是「好感升温型」。有好感，在靠近，剩下的交给相处。" },
+    { min:10, max:18, type:"礼貌好感型",
+      tagline:"不讨厌你，但先别把客气当心动。",
+      reading:"他对你友善、客气，聊天也接得住，但主动、投入和区别对待这些关键信号都偏弱。这更像“相处舒服的普通好感”，而不是心动。最容易误判的正是这一档：把礼貌当喜欢，然后越投入越委屈。先看清信号，再决定要不要继续加码。",
+      doText:"把投入降到和他对等的水平。少主动一点，观察他会不会补上——他补，说明有戏；他不补，答案也已经有了。",
+      dontText:"不要靠加倍付出、随叫随到去换他的回应。好感换不来，心动更换不来，只会把自己放得越来越低。",
+      share:"测了《他到底喜不喜欢你？12个细节测出来》，我得了{SCORE}分，是「礼貌好感型」。别把客气当心动，先把投入收一收。" },
+    { min:0, max:9, type:"单向消耗型",
+      tagline:"这段关系里，你投入得太多了。",
+      reading:"主动的是你，找话题的是你，修复关系的还是你；他的回应要么迟缓，要么缺席。这一档不是说你不够好，而是他的行动已经给出了答案：他没有在认真走向你。继续找借口替他解释，只会让消耗拖得更久。你的喜欢很珍贵，应该给一个会回应的人。",
+      doText:"先把自己收回来。停止主动联系一段时间，把时间和情绪还给自己的生活，看看没有你的推动，这段关系还剩什么。",
+      dontText:"不要再替他找借口，也不要用表白或摊牌去赌一个奇迹。信号这么弱的时候，摊牌换来的通常只是更明确的拒绝。",
+      share:"测了《他到底喜不喜欢你？12个细节测出来》，我得了{SCORE}分，是「单向消耗型」。先把自己收回来，喜欢要给会回应的人。" }
+  ];
+
+  var views = {
+    cover: document.getElementById("view-cover"),
+    redeem: document.getElementById("view-redeem"),
+    quiz: document.getElementById("view-quiz"),
+    result: document.getElementById("view-result")
+  };
+  var answers = new Array(QUESTIONS.length).fill(null);
+  var current = 0;
+  var advancing = false;
+
+  function show(name){
+    Object.keys(views).forEach(function(k){
+      views[k].classList.toggle("active", k === name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function isUnlocked(){
+    try { return window.localStorage.getItem(STORE_KEY) === "1"; }
+    catch(e){ return false; }
+  }
+  function markUnlocked(){
+    try { window.localStorage.setItem(STORE_KEY, "1"); } catch(e){}
+  }
+
+  /* ---------- cover ---------- */
+  var coverBtn = document.getElementById("btn-cover-start");
+  var badge = document.getElementById("unlocked-badge");
+  function refreshCover(){
+    if (isUnlocked()){
+      badge.classList.add("show");
+      coverBtn.textContent = "开始测试";
+    } else {
+      badge.classList.remove("show");
+      coverBtn.textContent = "输入兑换码开始测试";
+    }
+  }
+  coverBtn.addEventListener("click", function(){
+    if (isUnlocked()){ startQuiz(); }
+    else {
+      show("redeem");
+      var input = document.getElementById("code-input");
+      setTimeout(function(){ input.focus(); }, 60);
+    }
+  });
+
+  /* ---------- redeem ---------- */
+  var form = document.getElementById("redeem-form");
+  var codeInput = document.getElementById("code-input");
+  var codeError = document.getElementById("code-error");
+  document.getElementById("btn-redeem-back").addEventListener("click", function(){
+    refreshCover(); show("cover");
+  });
+  codeInput.addEventListener("input", function(){
+    codeInput.classList.remove("error");
+    codeError.classList.remove("show");
+  });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var val = codeInput.value.trim().toUpperCase();
+    if (codeMatches(val)){
+      markUnlocked();
+      codeInput.value = "";
+      startQuiz();
+    } else {
+      codeError.classList.add("show");
+      codeInput.classList.remove("error");
+      void codeInput.offsetWidth; /* restart shake */
+      codeInput.classList.add("error");
+      codeInput.focus();
+      codeInput.select();
+    }
+  });
+
+  /* ---------- quiz ---------- */
+  var qTopic = document.getElementById("q-topic");
+  var qTitle = document.getElementById("q-title");
+  var qOpts = document.getElementById("q-opts");
+  var qCurrent = document.getElementById("q-current");
+  var progressFill = document.getElementById("progress-fill");
+  var quizBack = document.getElementById("btn-quiz-back");
+  var LETTERS = ["A","B","C","D"];
+
+  function startQuiz(){
+    answers = new Array(QUESTIONS.length).fill(null);
+    current = 0;
+    show("quiz");
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    var q = QUESTIONS[current];
+    qCurrent.textContent = String(current + 1);
+    progressFill.style.width = (current / QUESTIONS.length * 100) + "%";
+    qTopic.textContent = "细节 " + (current + 1) + " · " + q.topic;
+    qTitle.textContent = q.title;
+    quizBack.textContent = current === 0 ? "‹ 返回封面" : "‹ 上一题";
+    qOpts.innerHTML = "";
+    q.options.forEach(function(opt, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt" + (answers[current] === opt[1] ? " selected" : "");
+      var letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = LETTERS[i];
+      var text = document.createElement("span");
+      text.textContent = opt[0];
+      btn.appendChild(letter);
+      btn.appendChild(text);
+      btn.addEventListener("click", function(){ choose(opt[1], btn); });
+      qOpts.appendChild(btn);
+    });
+  }
+
+  function choose(score, btn){
+    if (advancing) return;
+    answers[current] = score;
+    Array.prototype.forEach.call(qOpts.children, function(el){
+      el.classList.toggle("selected", el === btn);
+    });
+    advancing = true;
+    setTimeout(function(){
+      advancing = false;
+      if (current < QUESTIONS.length - 1){
+        current += 1;
+        renderQuestion();
+      } else {
+        progressFill.style.width = "100%";
+        showResult();
+      }
+    }, 260);
+  }
+
+  quizBack.addEventListener("click", function(){
+    if (advancing) return;
+    if (current === 0){ refreshCover(); show("cover"); }
+    else { current -= 1; renderQuestion(); }
+  });
+
+  /* ---------- result ---------- */
+  var shareText = "";
+  function bandFor(score){
+    for (var i = 0; i < BANDS.length; i++){
+      if (score >= BANDS[i].min && score <= BANDS[i].max) return BANDS[i];
+    }
+    return BANDS[BANDS.length - 1];
+  }
+
+  function showResult(){
+    var score = answers.reduce(function(sum, v){ return sum + (v || 0); }, 0);
+    var band = bandFor(score);
+    document.getElementById("r-score").textContent = String(score);
+    document.getElementById("r-type").textContent = band.type;
+    document.getElementById("r-tagline").textContent = band.tagline;
+    document.getElementById("r-reading").textContent = band.reading;
+    document.getElementById("r-do").textContent = band.doText;
+    document.getElementById("r-dont").textContent = band.dontText;
+    shareText = band.share.replace("{SCORE}", String(score));
+    document.getElementById("r-share").textContent = shareText;
+
+    var rows = document.getElementById("scale-rows");
+    rows.innerHTML = "";
+    BANDS.forEach(function(b){
+      var isCurrent = b === band;
+      var row = document.createElement("div");
+      row.className = "scale-row" + (isCurrent ? " current" : "");
+      var range = document.createElement("span");
+      range.className = "range";
+      range.textContent = b.min + "–" + b.max + "分";
+      var name = document.createElement("span");
+      name.textContent = b.type;
+      var bar = document.createElement("span");
+      bar.className = "bar";
+      var fill = document.createElement("i");
+      fill.style.width = (b.max / 36 * 100) + "%";
+      bar.appendChild(fill);
+      row.appendChild(range);
+      row.appendChild(name);
+      row.appendChild(bar);
+      if (isCurrent){
+        var you = document.createElement("span");
+        you.className = "you";
+        you.textContent = "你在这里";
+        row.appendChild(you);
+      }
+      rows.appendChild(row);
+    });
+
+    show("result");
+    document.getElementById("r-type").focus({ preventScroll:true });
+  }
+
+  document.getElementById("btn-retest").addEventListener("click", startQuiz);
+
+  /* ---------- copy + toast ---------- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+  document.getElementById("btn-copy").addEventListener("click", function(){
+    function done(){ showToast("分享文案已复制"); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = shareText;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ showToast("复制失败，请长按文案手动复制"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(shareText).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  refreshCover();
+})();
+</script>
+</body>
+</html>
